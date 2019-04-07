@@ -25,7 +25,11 @@
 **Example:  Without @Autowire**
 
    `//@Autowired`
+
     `public TennisCoach(FortuneService theFortuneService) {`
+
         `System.out.println(" theFortuneService " + theFortuneService);`
+
         `fortuneService = theFortuneService;`
+
     `}`
