@@ -34,3 +34,8 @@ Alternatively you can also provide bean Name
 **Retrieve the bean from Spring container**
 
 `Coach theCoach = context.getBean("tennisCoach", Coach.class)`
+
+**Default Bean Id**
+
+You don't need to explicitly define bean id in @Component annotation. Spring will automatically create default bean id as
+lowercase class name. for Example class name is TenisCoach, then default bean id is tenisCoach.
