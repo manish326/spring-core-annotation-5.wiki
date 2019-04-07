@@ -71,3 +71,38 @@ Inject dependencies by calling ANY method on your class.
 	
 	`...`
 `}`
+
+## Annotation Autowiring and Qualifiers
+
+If there are multiple implementation of same dependency type, then spring is not inteligent to detect which one to use.
+
+**Solution: Be Specific - use @Qualifier**
+
+`public class TennisCoach implements Coach {`
+
+	`@Autowired`
+	`@Qualifier("happyFortuneService")`
+	`private FortuneService fortuneService;`
+	
+	`...	`
+`}`
+
+**Can apply @Qualifier annotation to **
+
+* Constructor injection
+* Setter injection method
+* Field injection
+
+## How to inject properties file using Java annotations
+
+**Add the following lines:**
+
+    <context:property-placeholder location="classpath:sport.properties"/>  
+
+This should appear just after the <context:component-scan .../> line
+
+@Value("${foo.email}")
+private String email;
+    
+@Value("${foo.team}")
+private String team;
