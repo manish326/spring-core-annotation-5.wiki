@@ -102,7 +102,9 @@ If there are multiple implementation of same dependency type, then spring is not
 This should appear just after the <context:component-scan .../> line
 
 @Value("${foo.email}")
+
 private String email;
     
 @Value("${foo.team}")
+
 private String team;
