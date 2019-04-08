@@ -108,3 +108,34 @@ private String email;
 @Value("${foo.team}")
 
 private String team;
+
+## Bean Scope using Annotation
+
+`@Component`
+`@Scope("prototype")`
+`public class TennisCoach implements Coach {`
+
+	`@Autowired`
+	`@Qualifier("randomFortuneService")`
+	`private FortuneService fortuneService;`
+	
+	`...`
+`}`
+
+## Bean Lifecycle Method
+
+**Add annotation @PostConstruct and @PreDestroy**
+
+        `// define my init method`
+	`@PostConstruct`
+	`public void doMyStartupStuff() {`
+		`System.out.println(">> TennisCoach: inside of doMyStartupStuff()");`
+	`}`
+	
+	`// define my destroy method`
+	`@PreDestroy`
+	`public void doMyCleanupStuff() {`
+		`System.out.println(">> TennisCoach: inside of doMyCleanupStuff()");		`
+	`}`
+	
+**For "prototype" scoped beans, Spring does not call the @PreDestroy method.**
