@@ -112,7 +112,9 @@ private String team;
 ## Bean Scope using Annotation
 
 `@Component`
+
 `@Scope("prototype")`
+
 `public class TennisCoach implements Coach {`
 
 	`@Autowired`
